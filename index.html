@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b1b">
+<title>Md: Siratul Mostakim Smaron | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cyan: #00e5ff;
+    --purple: #9b5cff;
+    --white: #f5f7ff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 15% 15%, #252064 0, transparent 40%),
+      radial-gradient(circle at 85% 85%, #063d5c 0, transparent 40%),
+      #080b19;
+    color: var(--white);
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: .35;
+    pointer-events: none;
+}
+
+body::before {
+    background: #8b35ff;
+    top: 5%;
+    left: 5%;
+}
+
+body::after {
+    background: #00d9ff;
+    bottom: 5%;
+    right: 5%;
+}
+
+.portfolio {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    padding: 28px 23px 19px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 27px;
+    background: linear-gradient(
+      145deg,
+      rgba(255,255,255,.11),
+      rgba(255,255,255,.035)
+    );
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow:
+      0 25px 70px rgba(0,0,0,.5),
+      inset 0 1px 1px rgba(255,255,255,.15);
+    animation: appear .8s ease both;
+    z-index: 1;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.profile-wrap {
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 17px;
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--purple), #fff);
+    box-shadow:
+      0 0 17px rgba(0,229,255,.45),
+      0 0 35px rgba(155,92,255,.3);
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 15px #00e5ff66, 0 0 25px #9b5cff33; }
+    to { box-shadow: 0 0 25px #00e5ff99, 0 0 40px #9b5cff66; }
+}
+
+.profile-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 3px solid #10152b;
+}
+
+h1 {
+    font-size: clamp(21px, 5.5vw, 26px);
+    font-weight: 800;
+    letter-spacing: -.8px;
+    line-height: 1.3;
+    background: linear-gradient(90deg, #fff, #91eaff, #c9a4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 19px;
+}
+
+.contact-card {
+    padding: 13px 14px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 16px;
+    background: rgba(4,10,29,.48);
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 0;
+}
+
+.contact-row + .contact-row {
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.contact-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#154d78,#532a87);
+    color: #71eaff;
+    font-size: 16px;
+}
+
+.contact-text {
+    min-width: 0;
+}
+
+.contact-text small {
+    display: block;
+    color: #9ba9c5;
+    font-size: 10px;
+    margin-bottom: 3px;
+}
+
+.contact-text a {
+    color: #f3f5ff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.social-title {
+    color: #aebbd5;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 17px;
+}
+
+.social {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    text-decoration: none;
+    color: white;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.13);
+    transition: .3s ease;
+}
+
+.social svg {
+    width: 21px;
+    height: 21px;
+    fill: currentColor;
+}
+
+.social:hover {
+    transform: translateY(-5px) rotate(-4deg);
+    background: linear-gradient(135deg,#1267c5,#843ee9);
+    box-shadow: 0 8px 20px #644bca55;
+    border-color: transparent;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn {
+    flex: 1;
+    padding: 11px 8px;
+    text-decoration: none;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 11px;
+    transition: .3s;
+    background: linear-gradient(110deg,#087cbd,#6938c9);
+    box-shadow: 0 5px 16px #1756a344;
+}
+
+.btn.secondary {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.13);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+footer {
+    margin-top: 19px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    color: #8794ad;
+    font-size: 10px;
+}
+
+footer span {
+    color: var(--cyan);
+}
+
+@media(max-height: 650px) {
+    .portfolio {
+        padding-top: 17px;
+        padding-bottom: 13px;
+    }
+    .profile-wrap {
+        width: 105px;
+        height: 105px;
+        margin-bottom: 12px;
+    }
+    h1 { margin-bottom: 12px; }
+    .contact-card { margin-bottom: 11px; }
+    .socials { margin-bottom: 12px; }
+    footer { margin-top: 13px; }
+}
+
+@media(max-width: 350px) {
+    .portfolio { padding: 22px 15px 16px; }
+    .socials { gap: 9px; }
+    .social { width: 41px; height: 41px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="portfolio">
+
+    <div class="profile-wrap">
+        <img
+          src="https://i.ibb.co/LXygn94D/inbound7077164274634780225.jpg"
+          alt="Md: Siratul Mostakim Smaron"
+        >
+    </div>
+
+    <h1>Md: Siratul Mostakim Smaron</h1>
+
+    <div class="contact-card">
+
+        <div class="contact-row">
+            <div class="contact-icon">☎</div>
+            <div class="contact-text">
+                <small>PHONE NUMBER</small>
+                <a href="tel:01345398196">01345398196</a>
+            </div>
+        </div>
+
+        <div class="contact-row">
+            <div class="contact-icon">✉</div>
+            <div class="contact-text">
+                <small>EMAIL ADDRESS</small>
+                <a href="mailto:Smaronsm01@gmail.com">
+                    Smaronsm01@gmail.com
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="social-title">CONNECT WITH ME</div>
+
+    <div class="socials">
+
+        <a class="social"
+           href="https://www.facebook.com/share/1JeNHhyJ34/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Facebook">
+            <svg viewBox="0 0 24 24">
+                <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.8-.1-1.6-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.2H7.3V13H10v8z"/>
+            </svg>
+        </a>
+
+        <a class="social"
+           href="https://www.tiktok.com/@s.m.smaron?_r=1&_t=ZS-9COAD7nOAg3"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="TikTok">
+            <svg viewBox="0 0 24 24">
+                <path d="M19.6 7.2a5.5 5.5 0 0 1-3.5-1.3v8.4a6 6 0 1 1-6-6 6 6 0 0 1 1 .1v3.2a2.8 2.8 0 1 0 1.9 2.7V2h3.2a5.4 5.4 0 0 0 3.4 4.2z"/>
+            </svg>
+        </a>
+
+        <a class="social"
+           href="https://www.instagram.com/s.msmaron?bqrl=NHRjbjVnc2s2c2pz"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Instagram">
+            <svg viewBox="0 0 24 24">
+                <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>
+            </svg>
+        </a>
+
+        <a class="social"
+           href="https://wa.me/8801966561365?s=t"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.4l.4-.5.2-.4c.1-.2 0-.3 0-.5s-.5-1.3-.7-1.8c-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4a9.2 9.2 0 0 0 3.6 3.2c.5.2.9.4 1.2.4.5.2 1 .2 1.4.1.4-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2s-.2-.2-.4-.3z"/>
+            </svg>
+        </a>
+
+    </div>
+
+    <div class="actions">
+        <a class="btn" href="tel:01345398196">☎ Call Me</a>
+        <a class="btn secondary"
+           href="mailto:Smaronsm01@gmail.com">✉ Email Me</a>
+    </div>
+
+    <footer>
+        © 2026 <span>Md: Siratul Mostakim Smaron</span>
+        <br>Personal Digital Identity
+    </footer>
+
+</main>
+
+</body>
+</html>
